@@ -15,6 +15,8 @@ namespace TodoAPI.Repository.TodoServices
         /// <param name="userId">L'identifiant unique de l'utilisateur.</param>
         /// <returns>Une collection énumérable de tâches appartenant à l'utilisateur.</returns>
         /// <exception cref="ArgumentException">Si l'userId est vide.</exception>
+        /// 
+
         public IEnumerable<Todo> GetAllTodos(Guid userId)
         {
             if (userId == Guid.Empty)
@@ -27,6 +29,9 @@ namespace TodoAPI.Repository.TodoServices
                 .Where(todo => todo.UserId == userId)
                 .ToList();
         }
+
+
+
 
         /// <summary>
         /// Récupère une tâche spécifique par son identifiant.
