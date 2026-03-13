@@ -14,16 +14,32 @@ namespace TodoAPI.Controllers
         [HttpGet]
         public ActionResult Get(Guid id)
         {
-            if (id == Guid.Empty)
+            try
             {
-                return BadRequest("L'id de l'utilisateur est requis");
-            }
-            var user = _service.GetUserById(id);
-            if (user == null)
+
+                if (id == Guid.Empty)
+                {
+                    throw new Exception("L'id de l'utilisateur est requis");
+                }
+
+                var user = _service.GetUserById(id);
+
+                if (user == null)
+                {
+                    throw new Exception("L'utilisateur n'existe pas");
+                }
+
+                return Ok(user);
+
+            }catch(InvalidDataException ex)
             {
-                return NotFound("L'utilisateur n'existe pas");
+                return NotFound(ex.Message);
+                
             }
-            return Ok(user);
+            catch(Exception ex)
+            {
+                return BadRequest("Une erreur est survenue : " + ex.Message);
+            }
         }
 
         [HttpPut]
@@ -33,18 +49,22 @@ namespace TodoAPI.Controllers
             {
                 if (updatedUser == null)
                 {
-                    return BadRequest("Le formulaire d'inscription est vide");
+                    throw new Exception("Les informations de l'utilisateur sont requise");
                 }
+
+
                 bool response = _service.UpdateUser(updatedUser,id);
+
                 if (!response)
                 {
-                    return BadRequest("Les informations de connexion sont incorrectes");
+                    throw new Exception("Une erreur est survenue lors de la modification de l'utilisateur");
                 }
+
                 return Ok(true);
             }
             catch (Exception ex)
             {
-                return BadRequest(ex.Message);
+                return BadRequest("" + ex.Message);
             }
         }
 

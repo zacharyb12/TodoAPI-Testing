@@ -7,11 +7,12 @@ namespace TodoAPI.Repository.UserServices
     {
         public bool DeleteUser(Guid id)
         {
+
             User? u = _context.Users.FirstOrDefault(u => u.Id == id);
 
             if (u == null)
             {
-                return false;
+                throw new Exception("Aucun utilisateur avec cet id !");
             }
 
             _context.Users.Remove(u);
@@ -25,8 +26,9 @@ namespace TodoAPI.Repository.UserServices
 
             if (u == null)
             {
-                return null;
+                throw new Exception("Aucun utilisateur avec cet id !");
             }
+
             return u;
         }
 
@@ -36,7 +38,7 @@ namespace TodoAPI.Repository.UserServices
 
             if (u == null)
             {
-                return false;
+                throw new Exception("Aucun utilisateur avec cet id !");
             }
 
             u.Email = user.Email;
